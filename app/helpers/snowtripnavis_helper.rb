@@ -1,0 +1,2 @@
+module SnowtripnavisHelper
+end

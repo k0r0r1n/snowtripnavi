@@ -1,0 +1,123 @@
+<h1>SnowTrip Navi</h1>
+<h3>スキー場レビュー 新規投稿ページ</h3>
+
+<%= form_for @review do |f| %>
+
+  <!-- スキー場名（文字入力 / string） -->
+  <div class="field">
+    <%= f.label :resort_name, "スキー場名" %>
+    <%= f.text_field :resort_name, size: 30 %>
+  </div>
+
+  <!-- 滑った日（文字入力 / string） -->
+  <div class="field">
+    <%= f.label :visit_date, "行った日（例：2025年1月3日）" %>
+    <%= f.text_field :visit_date, size: 30 %>
+  </div>
+
+  <!-- 経験レベル（選択式 / string） -->
+  <div class="field">
+    <%= f.label :experience_level, "経験レベル" %>
+    <%= f.select :experience_level, 
+      [["初心者", "初心者"], 
+       ["少し経験あり", "少し経験あり"], 
+       ["中級以上", "中級以上"]], 
+      include_blank: "選択してください" %>
+  </div>
+
+  <!-- 一緒に行った人（文字入力 / string） -->
+  <div class="field">
+    <%= f.label :with_who, "誰と行きましたか？（例：友達、家族など）" %>
+    <%= f.text_field :with_who, size: 30 %>
+  </div>
+
+  <!-- 良かった点（text） -->
+  <div class="field">
+    <%= f.label :good_points, "良かったポイント" %>
+    <%= f.text_area :good_points, size: "30x2" %>
+  </div>
+
+  <!-- 注意点（text） -->
+  <div class="field">
+    <%= f.label :warnings, "注意点・困ったこと" %>
+    <%= f.text_area :warnings, size: "30x2" %>
+  </div>
+
+  <!-- 総合おすすめ度（数字入力 / integer） -->
+  <div class="field">
+    <%= f.label :rating, "おすすめ度（1〜5）" %>
+    <%= f.number_field :rating, in: 1..5, step: 1 %>
+  </div>
+
+  <!-- 自由コメント（text） -->
+  <div class="field">
+    <%= f.label :comment, "感想・ひとこと" %>
+    <%= f.text_area :comment, size: "30x2" %>
+  </div>
+
+  <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "レビュー一覧に戻る", reviews_path %>
+
+<%= form_with(model: @review, local: true) do |f| %>
+  <% if @review.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@review.errors.count, "error") %> prohibited this review from being saved:</h2>
+
+      <ul>
+        <% @review.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :resort_name %>
+    <%= f.text_field :resort_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :visit_date %>
+    <%= f.text_field :visit_date %>
+  </div>
+
+  <div class="field">
+    <%= f.label :experience_level %>
+    <%= f.text_field :experience_level %>
+  </div>
+
+  <div class="field">
+    <%= f.label :with_who %>
+    <%= f.text_field :with_who %>
+  </div>
+
+  <div class="field">
+    <%= f.label :good_points %>
+    <%= f.text_area :good_points %>
+  </div>
+
+  <div class="field">
+    <%= f.label :warnings %>
+    <%= f.text_area :warnings %>
+  </div>
+
+  <div class="field">
+    <%= f.label :rating %>
+    <%= f.number_field :rating %>
+  </div>
+
+  <div class="field">
+    <%= f.label :comment %>
+    <%= f.text_area :comment %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+  <div class="actions">
+    <%= f.submit "レビューを投稿する" %>
+  </div>
+<% end %>

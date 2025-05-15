@@ -1,0 +1,36 @@
+<h1>SnowTrip Navi</h1>
+
+<div class="search-form">
+  <%= form_with(url: snowtripnavis_path, method: :get, local: true) do |f| %>
+    <%= f.text_field :query, placeholder: "スキー場名、キーワードを入力" %>
+    <%= f.submit "検索" %>
+  <% end %>
+</div>
+
+<div class="recommended-content">
+  <h2>おすすめ情報</h2>
+  <ul>
+    <li>ランキング</li>
+    <li>初心者向け特集</li>
+    <li>温泉付きスキー場</li>
+    </ul>
+</div>
+
+<div class="auth-links">
+  <%= link_to "新規登録", new_user_registration_path %>
+  <%= link_to "ログイン", new_user_session_path %>
+</div>
+
+<div class="reviews-container">
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <h2><%= review.resort_name %></h2>
+      <% if review.image.attached? %>
+        <%= image_tag review.image, size: '250x200' %>
+      <% end %>
+      <p>行った日: <%= review.visit_date %></p>
+      <p>評価: <%= review.rating %></p>
+      <p><%= review.comment %></p>
+    </div>
+    <hr>
+  <% end %>
