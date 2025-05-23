@@ -1,0 +1,14 @@
+<h1>あなたにぴったりの群馬県スキー場診断</h1>
+
+<%= form_with url: gunma_ski_diagnosis_result_path, method: :post, data: { turbo: false } do |f| %>
+  <% @questions.each do |question| %>
+    <div class="question">
+      <p><%= question[:number] %>. <%= question[:content] %></p>
+      <% question[:choices].each do |choice| %>
+        <%= f.radio_button question[:name], choice %>
+        <%= f.label question[:name], choice, value: choice %>
+      <% end %>
+    </div>
+  <% end %>
+  <%= f.submit "診断する" %>
+<% end %>

@@ -1,0 +1,22 @@
+<%# app/views/gunma_ski_diagnosis/result.html.erb %>
+
+<h1>診断結果</h1>
+
+<% if @result.present? %>
+  <h2><%= @result[:name] %></h2>
+  <p><%= @result[:message] %></p>
+
+  <% if @result[:image].present? && Rails.application.assets.find_asset(@result[:image]) %>
+    <%= image_tag @result[:image], alt: @result[:name], style: "max-width: 400px;" %>
+  <% else %>
+    <!-- 画像なしでも大丈夫！ -->
+    <p><em>※画像は準備中です</em></p>
+  <% end %>
+
+  <% if @result[:url].present? && @result[:url] != "#" %>
+    <p><%= link_to "スキー場の詳細はこちら", @result[:url], target: "_blank", rel: "noopener" %></p>
+  <% end %>
+
+<% else %>
+  <p>診断結果が見つかりませんでした。</p>
+<% end %>

@@ -1,36 +1,34 @@
 <h1>SnowTrip Navi</h1>
 
 <div class="search-form">
-  <%= form_with(url: snowtripnavis_path, method: :get, local: true) do |f| %>
+  <%= form_with(url: reviews_path, method: :get, local: true) do |f| %>
     <%= f.text_field :query, placeholder: "スキー場名、キーワードを入力" %>
     <%= f.submit "検索" %>
   <% end %>
 </div>
 
+
 <div class="recommended-content">
   <h2>おすすめ情報</h2>
   <ul>
-    <li>ランキング</li>
-    <li>初心者向け特集</li>
-    <li>温泉付きスキー場</li>
-    </ul>
+    <li><%= link_to "ランキング", gunma_ski_diagnosis_ranking_path %></li>
+    <li><%= link_to "初心者向け特集", gunma_ski_diagnosis_beginner_path %></li>
+    <li><%= link_to "レビューを投稿する", new_review_path %></li>
+<li><%= link_to "投稿一覧", reviews_path %></li>
+  </ul>
+</div>
+
+<div class="diagnosis-link">
+  <%= link_to "あなたにぴったりのスキー場を見つけよう！群馬県スキー場診断", gunma_ski_diagnosis_path, class: "button" %>
 </div>
 
 <div class="auth-links">
-  <%= link_to "新規登録", new_user_registration_path %>
-  <%= link_to "ログイン", new_user_session_path %>
+  <% if user_signed_in? %>
+    <%= link_to "マイページ", user_path, class: "button" %>
+    <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "button" %>
+  <% else %>
+    <%= link_to "新規登録", new_user_registration_path, class: "button" %>
+    <%= link_to "ログイン", new_user_session_path, class: "button" %>
+  <% end %>
 </div>
 
-<div class="reviews-container">
-  <% @reviews.each do |review| %>
-    <div class="review">
-      <h2><%= review.resort_name %></h2>
-      <% if review.image.attached? %>
-        <%= image_tag review.image, size: '250x200' %>
-      <% end %>
-      <p>行った日: <%= review.visit_date %></p>
-      <p>評価: <%= review.rating %></p>
-      <p><%= review.comment %></p>
-    </div>
-    <hr>
-  <% end %>

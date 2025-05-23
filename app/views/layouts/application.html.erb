@@ -18,24 +18,19 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <%= link_to "ホーム", root_path, class: "home-button" %>
+      <%# 他のヘッダー要素があればここに追加 %>
+    </header>
+
+    <p class="notice"><%= notice %></p>
+    <p class="alert"><%= alert %></p>
+    <main>
+      <%= yield %>
+    </main>
+
+    <footer>
+      <%# フッター要素（必要であればここにホームへのリンクを追加することもできます） %>
+    </footer>
   </body>
-  <body>
- <header>
-  <h1>GeekTwitter</h1>
-  <div class="header-list">
-   <ul>
-    <% if user_signed_in? %>
-     <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-    <% else %>
-     <li><%= link_to "新規登録", new_user_registration_path %></li>
-     <li><%= link_to "ログイン", new_user_session_path %></li>
-    <% end %>
-   </ul>
-  </div>
- </header>
- <main>
-  <%= yield %>
- </main>
-</body>
 </html>

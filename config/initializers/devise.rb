@@ -14,7 +14,7 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = '9436f167a214c748236d149cb1840fb574b9ce0eb88df89eda3a9781c08f672f6247ee2fb676420743fa737a31fd99f111f8195593bc82f1deab22461171eab9'
+  # config.secret_key = '5fbad498972fa109f72e0faa6aaeeb1b173ecc519dfd1fc0c4712d1c9a22d1d688069df37a4f4b2f107b3a277cc5eeb192338533ffddcab815cc5e0f7a8d064d'
 
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -126,7 +126,7 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  # config.pepper = '16dc58d6048b143df6208efc98159af1a338b0d8b0f751c805c4f232834a9796d29852fbe439751e8976013d4e4653a77cc0822ae537d1bfb6cce4e4c6fb4a82'
+  # config.pepper = '12d7f70102572ecbefbfb3e3706a86e11557fe158434c5693dd4b7295ffae146f9bcfa646656053307ec9779829f53f7379911a0fadaed49bb7239efb659cb70'
 
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
@@ -244,7 +244,7 @@ Devise.setup do |config|
   # Turn scoped views on. Before rendering "sessions/new", it will first check for
   # "users/sessions/new". It's turned off by default because it's slower if you
   # are using only default views.
-  # config.scoped_views = true
+  # config.scoped_views = false
 
   # Configure the default scope given to Warden. By default it's the first
   # devise role declared in your routes (usually :user).

@@ -34,6 +34,6 @@ local:
 #   mirrors: [ amazon, google, microsoft ]
 cloudinary:
   service: Cloudinary
-  cloud_name: <%= ENV['CLOUD_NAME'] %>
-  api_key: <%= ENV['CLOUDINARY_API_KEY'] %>
-  api_secret: <%= ENV['CLOUDINARY_API_SECRET'] %>
+  cloud_name: <%= ENV['dtihkr42a'] %>
+  api_key: <%= ENV['283115167969163'] %>
+  api_secret: <%= ENV['uD8Ubu-RFjTxNRw69v0Wldf6i1I'] %>

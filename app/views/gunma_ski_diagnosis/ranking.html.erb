@@ -1,0 +1,13 @@
+<h1>青山航輝の群馬スキー場ランキング</h1>
+
+<% @rankings.each do |resort| %>
+  <div style="margin-bottom: 30px;">
+    <h2><%= resort[:rank] %>位：<%= resort[:name] %></h2>
+    <p><%= resort[:comment] %></p>
+    <% if Rails.application.assets.find_asset(resort[:image]) %>
+      <%= image_tag resort[:image], style: "max-width: 400px;" %>
+    <% else %>
+      <p><em>画像は準備中です</em></p>
+    <% end %>
+  </div>
+<% end %>

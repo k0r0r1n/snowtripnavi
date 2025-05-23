@@ -1,0 +1,43 @@
+<h1>レビューを投稿しよう！</h1>
+
+<%= form_with model: @review, local: true do |f| %>
+  <p>
+    <%= f.label :resort_name, "スキー場名" %><br>
+    <%= f.text_field :resort_name %>
+  </p>
+
+  <p>
+    <%= f.label :visit_date, "訪れた日" %><br>
+    <%= f.date_field :visit_date %>
+  </p>
+
+  <p>
+    <%= f.label :experience_level, "スキー・スノボ経験" %><br>
+    <%= f.radio_button :experience_level, "初心者" %> 初心者
+    <%= f.radio_button :experience_level, "中級者" %> 中級者
+    <%= f.radio_button :experience_level, "上級者" %> 上級者
+  </p>
+
+  <p>
+    <%= f.label :companion_type, "誰と行った？" %><br>
+    <%= f.radio_button :companion_type, "ひとり" %> ひとり
+    <%= f.radio_button :companion_type, "友達" %> 友達
+    <%= f.radio_button :companion_type, "家族" %> 家族
+    <%= f.radio_button :companion_type, "恋人" %> 恋人
+  </p>
+
+  <p>
+    <%= f.label :rating, "お手頃度（★）" %><br>
+    <%= f.select :rating, options_for_select([1, 2, 3, 4, 5]) %>
+  </p>
+
+  <p>
+    <%= f.label :comment, "レビュー" %><br>
+    <%= f.text_area :comment, rows: 5, cols: 50 %>
+  </p>
+
+  <%= f.submit "投稿する！" %>
+<% end %>
+
+<p><%= link_to "一覧に戻る", reviews_path %></p>
+

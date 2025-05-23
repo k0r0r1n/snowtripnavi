@@ -1,0 +1,17 @@
+<h1>レビュー一覧</h1>
+
+<% @reviews.each do |review| %>
+  <div style="border-bottom: 1px solid #ccc; margin-bottom: 20px;">
+    <h2><%= review.resort_name %></h2>
+    <p><strong>訪れた日：</strong><%= review.visit_date %></p>
+    <p><strong>経験レベル：</strong><%= review.experience_level %></p>
+    <p><strong>同行者：</strong><%= review.companion_type %></p>
+    <p><strong>お手頃度：</strong><%= "★" * review.rating %></p>
+    <p><%= review.comment %></p>
+  </div>
+
+  <% if params[:query].present? %>
+  <p><strong><%= @reviews.count %>件</strong>の検索結果が見つかりました。</p>
+<% end %>
+
+<% end %>
